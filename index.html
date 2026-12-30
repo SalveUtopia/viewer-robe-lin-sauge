@@ -30,10 +30,23 @@
         promise.catch(function () {});
         window.__sogPrefetch = { url: url, promise: promise, abort: function () { ac.abort(); } };
       } else {
-        var l = document.createElement("link");
-        l.rel = "preload"; l.as = "fetch"; l.crossOrigin = "";
-        l.href = "./lod/lod-meta.json";
-        document.head.appendChild(l);
+        var preloadList = [
+          "./lod/lod-meta.json",
+          "./lod/2_0/meta.json",
+          "./lod/2_0/means_l.webp",
+          "./lod/2_0/means_u.webp",
+          "./lod/2_0/quats.webp",
+          "./lod/2_0/scales.webp",
+          "./lod/2_0/sh0.webp",
+          "./lod/2_0/shN_centroids.webp",
+          "./lod/2_0/shN_labels.webp"
+        ];
+        for (var i = 0; i < preloadList.length; i++) {
+          var l = document.createElement("link");
+          l.rel = "preload"; l.as = "fetch"; l.crossOrigin = "";
+          l.href = preloadList[i];
+          document.head.appendChild(l);
+        }
       }
     })();
   </script>

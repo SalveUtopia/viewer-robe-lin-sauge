@@ -654,7 +654,9 @@ async function main() {
     if ("splatBudget" in app.scene.gsplat) app.scene.gsplat.splatBudget = isMobile ? 1500000 : 5000000;
     if ("useTonemap" in app.scene.gsplat) app.scene.gsplat.useTonemap = false;
     if (isLodStream) {
-      if ("lodRangeMin" in app.scene.gsplat) app.scene.gsplat.lodRangeMin = isMobile ? 1 : 0;
+      // Boot on coarse LOD 2 (single 3.1 MB chunk) first so the dress appears immediately,
+      // then unlock LOD 1/0 progressive refinement once LOD 2 is on screen.
+      if ("lodRangeMin" in app.scene.gsplat) app.scene.gsplat.lodRangeMin = 2;
       if ("lodRangeMax" in app.scene.gsplat) app.scene.gsplat.lodRangeMax = 2;
       if ("lodBaseDistance" in app.scene.gsplat) app.scene.gsplat.lodBaseDistance = isMobile ? 2.4 : 3.2;
       if ("lodMultiplier" in app.scene.gsplat) app.scene.gsplat.lodMultiplier = 1.6;
@@ -1321,7 +1323,7 @@ async function main() {
 
     splatComp = splatEntity.gsplat;
     if (isLodStream) {
-      if ("lodRangeMin" in splatComp) splatComp.lodRangeMin = isMobile ? 1 : 0;
+      if ("lodRangeMin" in splatComp) splatComp.lodRangeMin = 2;
       if ("lodRangeMax" in splatComp) splatComp.lodRangeMax = 2;
       if ("lodBaseDistance" in splatComp) splatComp.lodBaseDistance = isMobile ? 2.4 : 3.2;
       if ("lodMultiplier" in splatComp) splatComp.lodMultiplier = 1.6;
@@ -1338,6 +1340,38 @@ async function main() {
       if (!prefersReducedMotion && typeof pc.WORKBUFFER_UPDATE_ALWAYS !== "undefined") {
         splatComp.workBufferUpdate = pc.WORKBUFFER_UPDATE_ALWAYS;
       }
+    }
+
+    // For progressive LOD streaming, wait until the first coarse chunk (2_0) is actually
+    // loaded into the octree before hiding the loader so the dress is immediately visible.
+    if (isLodStream && asset.resource?.octree) {
+      const octree = asset.resource.octree;
+      let displayPct = 28;
+      loaderFill.style.width = `${displayPct}%`;
+      loaderPct.textContent = String(displayPct).padStart(2, "0");
+
+      await new Promise((resolve) => {
+        const tStart = performance.now();
+        function checkReady() {
+          const loadedFiles = octree.fileResources ? octree.fileResources.size : 0;
+          if (loadedFiles > 0 || (performance.now() - tStart) > 12000) {
+            // Wait 2 rendered frames so the GPU uploads & draws the first LOD chunk
+            requestAnimationFrame(() => requestAnimationFrame(resolve));
+            return;
+          }
+          const elapsedSec = (performance.now() - tStart) / 1000;
+          displayPct = Math.min(94, Math.round(28 + (1 - Math.exp(-elapsedSec * 0.9)) * 66));
+          loaderFill.style.width = `${displayPct}%`;
+          loaderPct.textContent = String(displayPct).padStart(2, "0");
+          requestAnimationFrame(checkReady);
+        }
+        requestAnimationFrame(checkReady);
+      });
+
+      // Now unlock progressive high-detail refinement (LOD 1 on mobile, LOD 0 on desktop)
+      const targetMinLod = isMobile ? 1 : 0;
+      if (app.scene.gsplat && "lodRangeMin" in app.scene.gsplat) app.scene.gsplat.lodRangeMin = targetMinLod;
+      if ("lodRangeMin" in splatComp) splatComp.lodRangeMin = targetMinLod;
     }
 
     loaderFill.style.width = "100%";
