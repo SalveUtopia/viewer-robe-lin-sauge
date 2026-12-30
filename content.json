@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0",
+  "defaultLang": "fr",
+  "defaultMood": "light",
+  "kiosk": {
+    "enabledByDefault": false,
+    "inactivityResetSeconds": 60,
+    "resetMood": true,
+    "resetLang": false
+  },
+  "models": {
+    "lod": "./lod/lod-meta.json",
+    "kiosk": "./T5_v1_ultime_pure.sog",
+    "mobile": "./T5_v1_mobile.sog",
+    "compressed": "./robe_T5.compressed.ply",
+    "reference": "./T5_v1_ultime_pure.ply"
+  },
+  "presets": {
+    "front": {
+      "pos": [0.34, 0.18, 2.88],
+      "targetY": -0.02,
+      "fov": 35
+    },
+    "bodice": {
+      "pos": [0.22, 0.44, 1.36],
+      "targetY": 0.25,
+      "fov": 30
+    },
+    "pleats": {
+      "pos": [0.34, 0.00, 1.14],
+      "targetY": -0.18,
+      "fov": 27
+    },
+    "back": {
+      "pos": [-0.22, 0.20, -2.84],
+      "targetY": -0.01,
+      "fov": 35
+    }
+  },
+  "hotspots": [
+    {
+      "id": "neckline",
+      "code": "01",
+      "position": [0.06, 0.29, 0.15],
+      "preset": "bodice",
+      "fr": {
+        "label": "Encolure & manches volantées",
+        "detail": "Coupe dégagée soulignée par des volants souples aux épaules. Le rendu 3DGS restitue le tombé naturel et l’épaisseur réelle de l’ourlet sans lissage polygonal."
+      },
+      "en": {
+        "label": "Neckline & Ruffled Sleeves",
+        "detail": "Open neckline framed by soft shoulder ruffles. Gaussian Splatting preserves the natural drape and genuine hem thickness without polygonal smoothing."
+      }
+    },
+    {
+      "id": "weave",
+      "code": "02",
+      "position": [0.10, -0.16, 0.23],
+      "preset": "pleats",
+      "fr": {
+        "label": "Trame du lin lavé & plis creux",
+        "detail": "Observation rapprochée des irrégularités du fil de lin teint sauge et de la profondeur des plis creux montés à la taille. Fidélité textile adaptée à l’étude en conservation préventive."
+      },
+      "en": {
+        "label": "Washed Linen Weave & Box Pleats",
+        "detail": "Close inspection of the sage-dyed linen slubs and deep waist box pleats. Textile fidelity suited to preventive conservation study."
+      }
+    },
+    {
+      "id": "back_tie",
+      "code": "03",
+      "position": [-0.02, 0.03, -0.19],
+      "preset": "back",
+      "fr": {
+        "label": "Lien noué & ajustement dos",
+        "detail": "Système de nouage dorsal permettant un ajustement évolutif de la taille sans rigidifier le volume de la jupe."
+      },
+      "en": {
+        "label": "Back Tie & Waist Adjustment",
+        "detail": "Back waist tie enabling adaptable sizing while preserving the fluid volume of the skirt."
+      }
+    }
+  ],
+  "locales": {
+    "fr": {
+      "pageTitle": "Robe Lin Sauge · Médiation 3DGS",
+      "titleMain": "Robe",
+      "titleAccent": "Lin Sauge",
+      "collectionTag": "Démonstration muséale · Pack 3DGS",
+      "ui": {
+        "moodLabel": "Ambiance lumineuse",
+        "moods": { "light": "Jour", "golden": "Sable", "dark": "Nuit" },
+        "viewsLabel": "Points de vue",
+        "presets": {
+          "front": { "label": "Silhouette", "note": "" },
+          "bodice": { "label": "Encolure", "note": "Encolure dégagée & manches volantées" },
+          "pleats": { "label": "Matière", "note": "Trame du lin lavé · plis creux" },
+          "back": { "label": "Dos", "note": "Lien noué à la taille au dos" }
+        },
+        "orbit": "Orbite",
+        "orbitTitle": "Activer ou mettre en pause la rotation lente (Espace)",
+        "cartel": "Cartel",
+        "cartelTitle": "Ouvrir la notice scientifique de l’œuvre (C)",
+        "hotspots": "Repères",
+        "hotspotsTitle": "Afficher ou masquer les repères 3D (P)",
+        "accessible": "Version texte",
+        "accessibleTitle": "Ouvrir la description accessible RGAA de l’œuvre",
+        "close": "Fermer",
+        "skipToAccessible": "Accéder à la description textuelle accessible (RGAA)",
+        "controlsLabel": "Contrôles de caméra accessibles",
+        "rotLeft": "Tourner à gauche",
+        "rotRight": "Tourner à droite",
+        "zoomIn": "Zoomer",
+        "zoomOut": "Dézoomer",
+        "resetView": "Recentrer",
+        "stageAria": "Robe Lin Sauge — Visionneuse 3D interactive",
+        "kioskNotice": "Mode borne · réinitialisation automatique après inactivité",
+        "hotspotDetailHint": "Repère"
+      },
+      "cartel": {
+        "eyebrow": "Notice scientifique · Cartel",
+        "heading": "Robe longue en lin lavé, teinte sauge",
+        "fields": [
+          { "label": "N° d’inventaire", "value": "NS-DEMO-2026-005 (pièce de référence)" },
+          { "label": "Atelier / Création", "value": "Atelier Materfiam · France" },
+          { "label": "Datation", "value": "2026 (pièce contemporaine de démonstration)" },
+          { "label": "Matériaux & techniques", "value": "Lin lavé 100 % naturel, coupe à plis creux, manches volantées, lien dorsal" },
+          { "label": "Dimensions (mannequin)", "value": "H. 138 cm · Larg. épaules 41 cm · Amp. jupe 92 cm" },
+          { "label": "Conservation préventive", "value": "Numérisation photoréaliste sans contact destinée à la médiation hors vitrine et à la consultation des réserves fragiles." },
+          { "label": "Protocole de capture", "value": "Acquisition multi-vues haute résolution · Traitement 3DGS 100 % local (zéro cloud) · Clichés bruts calibrés disponibles pour archivage." }
+        ],
+        "note": "Texte modifiable directement depuis le fichier externe content.json, sans intervention technique."
+      },
+      "accessibleDoc": {
+        "heading": "Description textuelle complète (RGAA)",
+        "intro": "Cette visionneuse présente une robe longue en lin lavé vert sauge présentée sur buste de couture, observable à 360 degrés.",
+        "sections": [
+          {
+            "title": "Silhouette générale",
+            "text": "Robe longue fluide de teinte vert sauge mat. La taille est marquée par des plis creux qui donnent du volume à la jupe jusqu’aux chevilles."
+          },
+          {
+            "title": "Encolure et manches",
+            "text": "L’encolure est dégagée et encadrée de deux manches courtes volantées qui accompagnent le mouvement des épaules."
+          },
+          {
+            "title": "Matière et trame",
+            "text": "Le lin lavé présente un grain organique visible en gros plan, avec des variations subtiles de trame et des ombres douces dans les creux des plis."
+          },
+          {
+            "title": "Dos de la pièce",
+            "text": "Un lien textile noué au milieu du dos permet d’ajuster la taille."
+          }
+        ],
+        "keyboardHelp": "Raccourcis clavier : touches 1 à 4 pour les vues prédéfinies, flèches gauche/droite pour tourner, + et - pour zoomer, Espace pour la rotation, C pour le cartel, P pour les repères, R pour recentrer."
+      }
+    },
+    "en": {
+      "pageTitle": "Sage Linen Dress · 3DGS Museum Mediation",
+      "titleMain": "Sage Linen",
+      "titleAccent": "Dress",
+      "collectionTag": "Museum Demonstration · 3DGS Pack",
+      "ui": {
+        "moodLabel": "Lighting atmosphere",
+        "moods": { "light": "Day", "golden": "Sand", "dark": "Night" },
+        "viewsLabel": "Camera viewpoints",
+        "presets": {
+          "front": { "label": "Silhouette", "note": "" },
+          "bodice": { "label": "Neckline", "note": "Open neckline & ruffled sleeves" },
+          "pleats": { "label": "Fabric", "note": "Washed linen weave · box pleats" },
+          "back": { "label": "Back", "note": "Tied waist sash at the back" }
+        },
+        "orbit": "Orbit",
+        "orbitTitle": "Toggle slow rotation (Space)",
+        "cartel": "Label",
+        "cartelTitle": "Open scientific museum label (C)",
+        "hotspots": "Markers",
+        "hotspotsTitle": "Show or hide 3D markers (P)",
+        "accessible": "Text view",
+        "accessibleTitle": "Open accessible text description",
+        "close": "Close",
+        "skipToAccessible": "Skip to accessible text description",
+        "controlsLabel": "Accessible camera controls",
+        "rotLeft": "Rotate left",
+        "rotRight": "Rotate right",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out",
+        "resetView": "Reset view",
+        "stageAria": "Sage Linen Dress — Interactive 3D Viewer",
+        "kioskNotice": "Kiosk mode · automatic reset after inactivity",
+        "hotspotDetailHint": "Marker"
+      },
+      "cartel": {
+        "eyebrow": "Scientific Record · Museum Label",
+        "heading": "Full-length washed linen dress, sage tone",
+        "fields": [
+          { "label": "Inventory No.", "value": "NS-DEMO-2026-005 (reference garment)" },
+          { "label": "Atelier / Maker", "value": "Atelier Materfiam · France" },
+          { "label": "Date", "value": "2026 (contemporary demonstration piece)" },
+          { "label": "Materials & Techniques", "value": "100% natural washed linen, box-pleated waist, ruffled sleeves, back tie" },
+          { "label": "Dimensions (on form)", "value": "H. 138 cm · Shoulder W. 41 cm · Hem span 92 cm" },
+          { "label": "Preventive Conservation", "value": "Contactless photorealistic digitization designed for gallery mediation and remote access to fragile textile reserves." },
+          { "label": "Capture Protocol", "value": "High-resolution multi-view capture · 100% local GPU 3DGS processing (zero cloud) · Calibrated RAW master frames available for archival." }
+        ],
+        "note": "All text can be edited directly in the external content.json file with zero developer intervention."
+      },
+      "accessibleDoc": {
+        "heading": "Complete Accessible Text Description",
+        "intro": "This interactive viewer displays a full-length sage-green washed linen dress mounted on a couture dress form, viewable in 360 degrees.",
+        "sections": [
+          {
+            "title": "Overall Silhouette",
+            "text": "Floor-length fluid dress in matte sage green. Deep box pleats at the waist shape the skirt volume down to the hem."
+          },
+          {
+            "title": "Neckline & Sleeves",
+            "text": "An open neckline framed by short ruffled sleeves that soften the shoulder line."
+          },
+          {
+            "title": "Fabric & Weave",
+            "text": "Washed linen showing natural slubs in close-up, with soft shading inside the deep pleats."
+          },
+          {
+            "title": "Back Construction",
+            "text": "A matching fabric tie at the center back waist allows adaptable sizing."
+          }
+        ],
+        "keyboardHelp": "Keyboard shortcuts: keys 1–4 for viewpoints, Left/Right arrows to rotate, + and - to zoom, Space to toggle rotation, C for museum label, P for 3D markers, R to reset view."
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Scan · Protocole Conservation &amp; Sécurité (Musées &amp; Patrimoine)</title>
+  <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+  <style>
+    @page { size: A4; margin: 13mm 15mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: #171c1a; background: #ece8e0;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px;
+    }
+    .sheet {
+      max-width: 210mm; min-height: 297mm; margin: 0 auto;
+      background: #fbf9f5; padding: 14mm 16mm;
+      border: 1px solid rgba(23, 28, 26, 0.14);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .print-bar {
+      max-width: 210mm; margin: 0 auto 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; color: #454b48;
+    }
+    .print-btn {
+      background: #171c1a; color: #fbf9f5; border: none; padding: 8px 16px;
+      font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; cursor: pointer; border-radius: 2px;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding-bottom: 12px; border-bottom: 1.5px solid #171c1a; margin-bottom: 16px;
+    }
+    .kicker {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #555c58; margin-bottom: 4px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px; font-weight: 500; line-height: 1.05; letter-spacing: -0.01em;
+    }
+    h1 em { font-style: italic; font-weight: 400; }
+    .meta-right { text-align: right; font-size: 10.5px; line-height: 1.45; color: #454b48; }
+    .meta-right strong { color: #171c1a; font-weight: 600; }
+
+    .lead {
+      font-size: 11.5px; line-height: 1.5; color: #2d3330; margin-bottom: 16px;
+      padding: 10px 12px; background: #f2eee6; border-left: 2.5px solid #171c1a;
+    }
+
+    .grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-bottom: 16px;
+    }
+    .card {
+      padding-top: 8px; border-top: 1px solid rgba(23, 28, 26, 0.22);
+    }
+    .card-num {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: #555c58; margin-bottom: 3px;
+    }
+    .card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px; font-weight: 500; line-height: 1.15; margin-bottom: 6px;
+    }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .card li {
+      font-size: 10.5px; line-height: 1.42; color: #262c29;
+      padding-left: 11px; position: relative;
+    }
+    .card li::before {
+      content: "—"; position: absolute; left: 0; color: #6c736f;
+    }
+    .card li strong { color: #171c1a; font-weight: 600; }
+
+    .deliverables {
+      padding: 11px 14px; border: 1px solid rgba(23, 28, 26, 0.22); background: #f6f3ec;
+      margin-bottom: 14px;
+    }
+    .deliverables h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px; font-weight: 500; margin-bottom: 6px;
+    }
+    .deliv-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .deliv-item strong {
+      display: block; font-size: 10px; letter-spacing: 0.10em; text-transform: uppercase;
+      margin-bottom: 3px; color: #171c1a;
+    }
+    .deliv-item p { font-size: 10px; line-height: 1.4; color: #3d4340; }
+
+    footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1px solid rgba(23, 28, 26, 0.22);
+      font-size: 10px; color: #454b48;
+    }
+    footer strong { color: #171c1a; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-bar { display: none; }
+      .sheet { box-shadow: none; border: none; padding: 0; min-height: auto; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span>Fiche 1 page prête pour export PDF (A4) · 100 % offline</span>
+    <button type="button" class="print-btn" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+  </div>
+
+  <main class="sheet">
+    <div>
+      <header>
+        <div>
+          <div class="kicker">Nova Scan · Médiation Patrimoniale 3DGS</div>
+          <h1>Protocole <em>Conservation &amp; Sécurité</em></h1>
+        </div>
+        <div class="meta-right">
+          <strong>Basé à Moulins (Allier · 03)</strong><br />
+          Intervention France entière · Réserves &amp; Salles<br />
+          Document technique — Direction, Régie &amp; DSI
+        </div>
+      </header>
+
+      <p class="lead">
+        <strong>Objet :</strong> Numérisation photoréaliste sans contact par <em>3D Gaussian Splatting</em> (3DGS) de textiles historiques, costumes et œuvres fragiles. Solution conçue pour répondre aux exigences de conservation préventive, de souveraineté des données et d’accessibilité des établissements publics et fondations.
+      </p>
+
+      <section class="grid">
+        <article class="card">
+          <div class="card-num">01 · Conservation préventive</div>
+          <h2>Intervention en réserves &amp; salles</h2>
+          <ul>
+            <li><strong>Zéro manipulation directe :</strong> le soclage, le mannequinage et tout déplacement de l’œuvre restent exclusivement assurés par les régisseurs et restaurateurs de l’établissement.</li>
+            <li><strong>Éclairage adapté au protocole du musée :</strong> au choix du régisseur, <strong>flash studio filtré UV diffusé</strong> (dose lumineuse cumulée lux·h minimale) ou <strong>LED continue froide sans UV/IR</strong>.</li>
+            <li><strong>Dispositif léger &amp; assuré :</strong> matériel compact sans contact avec les œuvres, intervention rapide (demi-journée par pièce), couverture <strong>RC Pro</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-num">02 · Sécurité &amp; DSI</div>
+          <h2>Traitement 100 % local &amp; zéro CDN</h2>
+          <ul>
+            <li><strong>Traitement 100 % <em>on-premise</em> :</strong> la reconstruction 3DGS est calculée localement sur notre station GPU dédiée. <strong>Aucune photo brute d’archive n’est envoyée sur un cloud tiers.</strong></li>
+            <li><strong>Borne 100 % hors-ligne :</strong> moteur 3D, polices et médias hébergés en local (zéro CDN externe, zéro requête tierce, zéro traceur, conformité RGPD native).</li>
+            <li><strong>Contenus scientifiques maîtrisés :</strong> aucune génération IA non contrôlée sur la borne ; 100 % des textes sont fournis et validés par la conservation.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-num">03 · Archivage vs Médiation</div>
+          <h2>Clarté sur les formats livrés</h2>
+          <ul>
+            <li><strong>Couche médiation photoréaliste :</strong> le format 3DGS (<code>.sog</code>) restitue le tombé, la trame et la profondeur des plis textiles là où le maillage polygonal classique échoue.</li>
+            <li><strong>Archivage pérenne (CINES) :</strong> le 3DGS n’étant pas un format d’archive pérenne normalisé, nous livrons sur demande les <strong>clichés bruts calibrés (RAW/TIFF) + chartes colorimétriques + métadonnées</strong> pour pérenniser la capture.</li>
+            <li><strong>Autonomie éditoriale :</strong> cartels, traductions FR/EN et repères 3D sont pilotés par un simple fichier <code>content.json</code> modifiable en interne.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-num">04 · Accessibilité &amp; Exploitation</div>
+          <h2>Démarche RGAA &amp; mode borne</h2>
+          <ul>
+            <li><strong>Double build optimisé :</strong> version <em>Borne 4K</em> haute densité (~55 Mo) pour écran tactile en salle + version <em>Mobile / QR code</em> allégée (~8–15 Mo) testée sur iOS Safari.</li>
+            <li><strong>Démarche RGAA :</strong> contrastes AA, zoom navigateur autorisé, boutons de rotation/zoom sans souris, navigation clavier (<code>:focus-visible</code>) et <strong>parcours alternatif textuel complet</strong> pour lecteurs d’écran.</li>
+            <li><strong>Mode kiosque :</strong> réinitialisation automatique après 60 s d’inactivité. Livré prêt à déployer (hors hardware, avec fiche de préconisations matérielles).</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="deliverables">
+        <h3>Livrables inclus dans une prestation ou un POC (1 pièce en réserve)</h3>
+        <div class="deliv-row">
+          <div class="deliv-item">
+            <strong>1. Applicatif Borne Offline</strong>
+            <p>Visionneuse WebGPU/WebGL2 100 % locale, cartel scientifique FR/EN, 3 repères 3D ancrés, mode kiosque et parcours RGAA.</p>
+          </div>
+          <div class="deliv-item">
+            <strong>2. Version Web / Mobile</strong>
+            <p>Build allégé dédié au QR code en salle ou au site internet de l’exposition, fluide sur smartphone et tablette.</p>
+          </div>
+          <div class="deliv-item">
+            <strong>3. Film Teaser &amp; Reels Com’</strong>
+            <p>1 teaser cinéma (30–45 s) monté directement depuis la capture 3DGS pour la communication digitale de l’exposition.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div><strong>Nova Scan</strong> · Capture &amp; Médiation 3DGS Patrimoniale · Moulins (03)</div>
+      <div>Démonstration sur place (15 min) ou POC 1 pièce sur demande</div>
+    </footer>
+  </main>
+</body>
+</html>

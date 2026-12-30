@@ -1,0 +1,14 @@
+VIEWER ROBE LIN SAUGE — déploiement Git + Cloudflare Pages
+===========================================================
+Le viewer utilise par défaut le streaming progressif ./lod/lod-meta.json :
+- Tous les fichiers font < 5 Mo (max 4,17 Mo pour playcanvas.mjs, < 1 Mo par tuile .webp).
+- Compatible Cloudflare Pages sans R2 et sans Git LFS (~78 Mo au total).
+- Le fichier _headers configure le cache long sur /vendor/* et /lod/*.
+
+MISE À JOUR AUTOMATIQUE
+- À chaque modification : git add / git commit / git push origin main
+- Cloudflare Pages redéploie automatiquement le site (Build command : vide, Output directory : .).
+
+LOCAL
+- Double-cliquer sur Ouvrir_Viewer_T5.bat (ou node server.mjs) pour lancer en local.
+- Les fichiers .ply / .sog sont ignorés par .gitignore (exclus du dépôt Git).

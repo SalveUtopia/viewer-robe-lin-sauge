@@ -1,0 +1,12 @@
+# Modèles monolithiques lourds (le viewer utilise ./lod/lod-meta.json par défaut)
+*.ply
+*.sog
+*.spz
+
+# Fichiers locaux / OS / archives
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+.wrangler/
